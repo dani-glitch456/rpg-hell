@@ -10,10 +10,19 @@ public class Main {
         System.out.println(Arrays.toString(options));
         System.out.println("Wähle eine der Klassen!");
         String klasse = scanner.nextLine();
-        System.out.println("Gib deinem Spieler einen Namnen!");
+        System.out.println("Gib deinem Spieler einen Namen!");
         String name = scanner.nextLine();
 
-        Spieler spieler1 = new Spieler(name, klasse);
+        Spieler spieler = new Spieler(name, klasse);
 
+        // Beispiel-Testausgaben
+        spieler.zeichnen();
+
+        System.out.println("\n--- Levelaufstieg-Test ---");
+        // Spieler steigt ein Level auf, mit Fokus auf Angriff und Präzision
+        spieler.levelAnstieg(true, true, false, false, false);
+        spieler.zeichnen();
+
+        scanner.close();
     }
 }
